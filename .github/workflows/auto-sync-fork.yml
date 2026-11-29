@@ -1,0 +1,20 @@
+# Added by the owner of this fork. It pulls the newest version from the
+# original project once a day. It uses no outside actions and no stored keys.
+name: Auto-sync fork with the original
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull the newest version from the original repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/merge-upstream" -f branch=main
